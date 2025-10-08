@@ -18,6 +18,7 @@ import androidx.lifecycle.lifecycleScope
 import github.leavesczy.wifip2p.BaseActivity
 import github.leavesczy.wifip2p.DirectActionListener
 import github.leavesczy.wifip2p.DirectBroadcastReceiver
+import github.leavesczy.wifip2p.Point
 import github.leavesczy.wifip2p.R
 import github.leavesczy.wifip2p.common.FileTransferViewState
 import kotlinx.coroutines.Dispatchers
@@ -26,6 +27,7 @@ import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import java.io.File
 import kotlin.coroutines.resume
+import kotlin.random.Random
 
 /**
  * @Author: leavesCZY
@@ -44,13 +46,17 @@ class FileReceiverActivity : BaseActivity() {
     private val btnCreateGroup by lazy {
         findViewById<Button>(R.id.btnCreateGroup)
     }
-
+    /*
     private val btnRemoveGroup by lazy {
         findViewById<Button>(R.id.btnRemoveGroup)
-    }
-
+    }*/
+    private var sendState = 0;
     private val btnStartReceive by lazy {
         findViewById<Button>(R.id.btnStartReceive)
+    }
+
+    private val btnStartSend by lazy {
+        findViewById<Button>(R.id.btnStartSend)
     }
 
     private val fileReceiverViewModel by viewModels<FileReceiverViewModel>()
@@ -76,7 +82,6 @@ class FileReceiverActivity : BaseActivity() {
                         + "groupOwnerAddress: " + wifiP2pInfo.groupOwnerAddress.toString()
             )
         }
-
         override fun onDisconnection() {
             log(log = "onDisconnection")
         }
@@ -111,13 +116,54 @@ class FileReceiverActivity : BaseActivity() {
         btnCreateGroup.setOnClickListener {
             createGroup()
         }
+        fileReceiverViewModel.init()
+        btnStartSend.setOnClickListener {
+            if(sendState==0)
+            {
+                fileReceiverViewModel.sendMessage("init",ArrayList<Array<Point>>(),ArrayList<Array<Point>>(),0,0, Random.nextInt(0, 99999999))
+                sendState++
+            }
+            else if(sendState==1)
+            {
+                fileReceiverViewModel.sendMessage("key",ArrayList<Array<Point>>(),ArrayList<Array<Point>>(),0,0, Random.nextInt(0, 99999999))
+                sendState++;
+            }
+            else if(sendState==2)
+            {
+                fileReceiverViewModel.sendMessage("key",ArrayList<Array<Point>>(),ArrayList<Array<Point>>(),0,0, Random.nextInt(0, 99999999))
+                sendState++;
+            }
+            else
+            {
+                fileReceiverViewModel.sendMessage("generate",ArrayList<Array<Point>>(),ArrayList<Array<Point>>(),0,0, Random.nextInt(0, 99999999))
+            }
+        }
+        /*
         btnRemoveGroup.setOnClickListener {
             lifecycleScope.launch {
                 removeGroupIfNeed()
             }
-        }
+        }*/
         btnStartReceive.setOnClickListener {
-            fileReceiverViewModel.startListener()
+            for(i in 0..6) {
+                Thread(Runnable {
+                    fileReceiverViewModel.startListener()
+                }).start()
+            }
+            //fileReceiverViewModel.startListener()
+            /*
+            Thread(Runnable {
+                while (true) {
+                    fileReceiverViewModel.startListener()
+                }
+            }).start()
+            Thread(Runnable {
+                while (true) {
+                    fileReceiverViewModel.startListener()
+                }
+            }).start()
+
+             */
         }
     }
 

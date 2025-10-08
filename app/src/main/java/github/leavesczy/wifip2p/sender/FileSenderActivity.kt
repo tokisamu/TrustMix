@@ -22,6 +22,7 @@ import github.leavesczy.wifip2p.DeviceAdapter
 import github.leavesczy.wifip2p.DirectActionListener
 import github.leavesczy.wifip2p.DirectBroadcastReceiver
 import github.leavesczy.wifip2p.OnItemClickListener
+import github.leavesczy.wifip2p.Point
 import github.leavesczy.wifip2p.R
 import github.leavesczy.wifip2p.common.FileTransferViewState
 import github.leavesczy.wifip2p.utils.WifiP2pUtils
@@ -293,6 +294,8 @@ class FileSenderActivity : BaseActivity() {
     }
 
     private fun disconnect() {
+        fileSenderViewModel.sendMessage("init",ArrayList<Array<Point>>(),ArrayList<Array<Point>>(),0,0,0)
+        /*
         wifiP2pManager.cancelConnect(wifiP2pChannel, object : WifiP2pManager.ActionListener {
             override fun onFailure(reasonCode: Int) {
                 log(log = "cancelConnect onFailure:$reasonCode")
@@ -306,6 +309,7 @@ class FileSenderActivity : BaseActivity() {
             }
         })
         wifiP2pManager.removeGroup(wifiP2pChannel, null)
+         */
     }
 
     private fun log(log: String) {

@@ -14,7 +14,7 @@ android {
     buildToolsVersion = "35.0.0"
     defaultConfig {
         applicationId = "github.leavesczy.wifip2p"
-        minSdk = 23
+        minSdk = 26  // WiFi Aware requires API 26+
         targetSdk = 34
         versionCode = 1
         versionName = "1.0.0"

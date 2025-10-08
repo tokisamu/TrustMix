@@ -25,16 +25,16 @@
             android:layout_height="wrap_content"
             android:layout_margin="5dp"
             android:layout_weight="1"
-            android:text="创建群组"
+            android:text="Init"
             tools:ignore="HardcodedText" />
 
         <Button
-            android:id="@+id/btnRemoveGroup"
+            android:id="@+id/btnStartSend"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_margin="5dp"
             android:layout_weight="1"
-            android:text="移除群组"
+            android:text="start"
             tools:ignore="HardcodedText" />
 
     </LinearLayout>
@@ -44,7 +44,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_margin="5dp"
-        android:text="启动监听"
+        android:text="Connect"
         tools:ignore="HardcodedText" />
 
     <ImageView

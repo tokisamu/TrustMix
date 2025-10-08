@@ -43,7 +43,7 @@ class MainActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_main)
+        setContentView(R.layout.activity_main_back)
         findViewById<View>(R.id.btnCheckPermission).setOnClickListener {
             requestPermissionLaunch.launch(requestedPermissions)
         }
